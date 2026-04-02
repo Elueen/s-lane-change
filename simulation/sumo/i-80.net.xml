@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.12" junctionCornerDetail="5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,500.00,25.00" origBoundary="0.00,0.00,500.00,25.00"
+              projParameter="!"/>
+
+    <edge id="i80" from="n0" to="n1" priority="1">
+        <!-- lane 0 = 最下方车道（y=0），向上依次加 3.6m -->
+        <lane id="i80_0" index="0" speed="29.0" length="500" shape="0,0     500,0"/>
+        <lane id="i80_1" index="1" speed="29.0" length="500" shape="0,3.6   500,3.6"/>
+        <lane id="i80_2" index="2" speed="29.0" length="500" shape="0,7.2   500,7.2"/>
+        <lane id="i80_3" index="3" speed="29.0" length="500" shape="0,10.8  500,10.8"/>
+        <lane id="i80_4" index="4" speed="29.0" length="500" shape="0,14.4  500,14.4"/>
+        <lane id="i80_5" index="5" speed="29.0" length="500" shape="0,18.0  500,18.0"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00"   y="0.00"  incLanes=""       intLanes="" shape="0,0  0,18"/>
+    <junction id="n1" type="dead_end" x="500.00" y="0.00"  incLanes="i80_0 i80_1 i80_2 i80_3 i80_4 i80_5"
+              intLanes="" shape="500,0  500,18"/>
+
+</net>

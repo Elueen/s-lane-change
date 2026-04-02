@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.12" junctionCornerDetail="5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,-15.00,500.00,15.00" origBoundary="0.00,-15.00,500.00,15.00"
+              projParameter="!"/>
+
+    <!-- 北向（上面三条车道）：从 n0 到 n1 -->
+    <edge id="highd_nb" from="n0" to="n1" priority="1">
+        <!-- y = 4.5, 8.25, 12.0，对应车道宽约 3.75m -->
+        <lane id="highd_nb_0" index="0" speed="33.33" length="500" shape="0,4.5    500,4.5"/>
+        <lane id="highd_nb_1" index="1" speed="33.33" length="500" shape="0,8.25   500,8.25"/>
+        <lane id="highd_nb_2" index="2" speed="33.33" length="500" shape="0,12.0   500,12.0"/>
+    </edge>
+
+    <!-- 南向（下面三条车道）：从 n1 到 n2（反向） -->
+    <edge id="highd_sb" from="n1" to="n2" priority="1">
+        <!-- y = -4.5, -8.25, -12.0 -->
+        <lane id="highd_sb_0" index="0" speed="33.33" length="500" shape="500,-4.5   0,-4.5"/>
+        <lane id="highd_sb_1" index="1" speed="33.33" length="500" shape="500,-8.25  0,-8.25"/>
+        <lane id="highd_sb_2" index="2" speed="33.33" length="500" shape="500,-12.0  0,-12.0"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00"   y="0.00" incLanes=""                  intLanes="" shape="0,4.5 0,12.0"/>
+    <junction id="n1" type="priority" x="500.00" y="0.00"
+              incLanes="highd_nb_0 highd_nb_1 highd_nb_2 highd_sb_0 highd_sb_1 highd_sb_2"
+              intLanes=""
+              shape="500,12.0 500,4.5 500,-4.5 500,-12.0"/>
+    <junction id="n2" type="dead_end" x="0.00"   y="0.00" incLanes="highd_sb_0 highd_sb_1 highd_sb_2"
+              intLanes="" shape="0,-12.0 0,-4.5"/>
+
+</net>

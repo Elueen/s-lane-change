@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes version="1.0">
+
+    <node id="J0" x="0.0"   y="0.0" type="priority"/>
+    <node id="J1" x="500.0" y="0.0" type="priority"/>
+</nodes>

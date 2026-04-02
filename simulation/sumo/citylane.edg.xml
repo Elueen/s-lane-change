@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges version="1.0">
+
+    <edge id="E0" from="J0" to="J1"
+          type="city_road"
+          priority="1"
+          numLanes="3"
+          speed="13.89"/>
+
+</edges>

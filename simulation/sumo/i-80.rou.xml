@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+
+    <vType id="car_slow" accel="2.0" decel="4.5" sigma="0.3"
+           length="4.5" width="1.8" maxSpeed="25"
+           laneChangeModel="LC2013"/>
+
+    <vType id="car_fast" accel="2.6" decel="4.5" sigma="0.2"
+           length="4.5" width="1.8" maxSpeed="35"
+           laneChangeModel="LC2013"/>
+
+    <route id="r_main" edges="i80"/>
+
+    <flow id="flow_slow_i80"
+          type="car_slow"
+          route="r_main"
+          begin="0"
+          end="200"
+          vehsPerHour="1800"
+          departLane="random"
+          departSpeed="random"/>
+
+    <flow id="flow_fast_i80"
+          type="car_fast"
+          route="r_main"
+          begin="0"
+          end="200"
+          vehsPerHour="600"
+          departLane="random"
+          departSpeed="max"/>
+
+</routes>

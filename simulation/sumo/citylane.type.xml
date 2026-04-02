@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<types xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.9">
+    <type id="city_road"
+          priority="1"
+          numLanes="3"
+          speed="13.89"
+          allow="passenger"/>
+</types>

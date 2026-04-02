@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+
+    <!-- ========== 1. 定义车辆类型（vType） ========== -->
+
+    <!-- 普通城市车：50 km/h 左右，适度随机性 -->
+    <vType id="car_normal"
+           accel="2.0"
+           decel="4.5"
+           sigma="0.5"
+           length="4.5"
+           width="1.8"
+           maxSpeed="13.89"
+           color="0,0,1"/>
+
+    <!-- 慢车：上限速度更低，用来当“路障”诱发变道 -->
+    <vType id="car_slow"
+           accel="1.5"
+           decel="4.0"
+           sigma="0.5"
+           length="4.5"
+           width="1.8"
+           maxSpeed="8.33"
+           color="1,0,0"/>
+
+    <!-- 稍微激进一点的车：加速度大，喜欢开快 -->
+    <vType id="car_fast"
+           accel="3.0"
+           decel="5.0"
+           sigma="0.4"
+           length="4.5"
+           width="1.8"
+           maxSpeed="16.67"
+           color="0,1,0"/>
+
+
+    <!-- ========== 2. 定义路线（route） ========== -->
+
+    <!-- 只有一条路：E0，从 J0 到 J1 -->
+    <route id="r_main" edges="E0"/>
+
+
+    <!-- ========== 3. 定义车流（flow） ========== -->
+
+    <!-- 普通车流：主流，速度中等 -->
+    <flow id="flow_normal"
+          type="car_normal"
+          route="r_main"
+          begin="0"
+          end="600"
+          vehsPerHour="1000"
+          departLane="random"
+          departSpeed="random"/>
+
+    <!-- 慢车流：量少一点，用来堵别人 -->
+    <flow id="flow_slow"
+          type="car_slow"
+          route="r_main"
+          begin="0"
+          end="600"
+          vehsPerHour="700"
+          departLane="random"
+          departSpeed="max"/>  <!-- 以其 maxSpeed 出发 -->
+
+    <!-- 快车流：偶尔出现，喜欢超车变道 -->
+    <flow id="flow_fast"
+          type="car_fast"
+          route="r_main"
+          begin="0"
+          end="600"
+          vehsPerHour="200"
+          departLane="random"
+          departSpeed="random"/>
+
+</routes>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+
+    <vType id="car_slow" accel="2.0" decel="4.5" sigma="0.3"
+           length="4.5" width="1.8" maxSpeed="25"
+           laneChangeModel="LC2013"/>
+
+    <vType id="car_fast" accel="2.6" decel="4.5" sigma="0.2"
+           length="4.5" width="1.8" maxSpeed="35"
+           laneChangeModel="LC2013"/>
+
+    <!-- 北向主线，用于 ego 和一部分车流 -->
+    <route id="r_main" edges="highd_nb"/>
+    <route id="r_nb"   edges="highd_nb"/>
+
+    <!-- 南向主线，只给背景车用 -->
+    <route id="r_sb"   edges="highd_sb"/>
+
+    <!-- 北向车流（高密度） -->
+    <flow id="flow_slow_hd_nb"
+          type="car_slow"
+          route="r_nb"
+          begin="0"
+          end="200"
+          vehsPerHour="2600"
+          departLane="random"
+          departSpeed="random"/>
+
+    <flow id="flow_fast_hd_nb"
+          type="car_fast"
+          route="r_nb"
+          begin="0"
+          end="200"
+          vehsPerHour="900"
+          departLane="random"
+          departSpeed="max"/>
+
+    <!-- 南向车流（对向背景流，可以适当低一点） -->
+    <flow id="flow_slow_hd_sb"
+          type="car_slow"
+          route="r_sb"
+          begin="0"
+          end="200"
+          vehsPerHour="2000"
+          departLane="random"
+          departSpeed="random"/>
+
+    <flow id="flow_fast_hd_sb"
+          type="car_fast"
+          route="r_sb"
+          begin="0"
+          end="200"
+          vehsPerHour="700"
+          departLane="random"
+          departSpeed="max"/>
+
+</routes>

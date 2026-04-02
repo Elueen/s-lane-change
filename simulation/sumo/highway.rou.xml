@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="car_fast" accel="2.6" decel="4.5" sigma="0.2"
+           length="4.5" width="1.8" maxSpeed="35"/>
+
+    <vType id="car_slow" accel="1.5" decel="3.0" sigma="0.2"
+           length="7.5" width="2.5" maxSpeed="22"/>
+
+    <route id="r0" edges="highway"/>
+
+    <flow id="fast_flow"
+          type="car_fast"
+          route="r0"
+          begin="0"
+          end="300"
+          vehsPerHour="3000"
+          departLane="random"
+          departSpeed="max"/>
+
+    <flow id="slow_flow"
+          type="car_slow"
+          route="r0"
+          begin="0"
+          end="300"
+          vehsPerHour="600"
+          departLane="0"
+          departSpeed="max"/>
+</routes>
